@@ -21,10 +21,10 @@ window.INVITE = {
   formPreview: false,
   // Photo booth: each tap on the booth prints a strip of three of these photos, top to bottom, in this order.
   // Photos are cut a little wider than tall (640 x 518 pixels). With six, the strips take turns.
-  booth: [
-    { src: 'img/booth-1.webp', alt: 'Abhishek and Sanika cheek to cheek, she smiling and he kissing her cheek' },
-    { src: 'img/booth-2.webp', alt: 'A close selfie of Abhishek smiling with his eyes shut and Sanika pouting beside him' },
-    { src: 'img/booth-3.webp', alt: 'A close-up of Sanika and Abhishek, their eyes side by side' }
+  booth: [   // top, middle, bottom of the strip
+    { src: 'img/booth-laugh.webp', alt: 'Abhishek and Sanika laughing together in front of a wall of pastel flowers, he leaning into her shoulder' },
+    { src: 'img/booth-arch.webp', alt: 'Abhishek and Sanika cheek to cheek and smiling under a lit arch, she in a pink silk saree, her henna hand on his shoulder' },
+    { src: 'img/booth-forehead.webp', alt: 'Abhishek and Sanika forehead to forehead and smiling, in ivory and blush, among flowers and candles' }
   ],
 
   en: {
