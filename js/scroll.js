@@ -6,28 +6,28 @@
   let asked = false;
 
   // A tall "hold" section, whose stage stays on the screen: 0 when the stage reaches the top, 1 when it starts to leave
-  R.held = el => {
-    const r = el.getBoundingClientRect(), run = r.height - window.innerHeight;
+  R.held = (el, rect, h) => {
+    const r = rect || el.getBoundingClientRect(), run = r.height - (h || window.innerHeight);
     if (run <= 0) return r.top < 0 ? 1 : 0;
     return R.clamp(-r.top / run, 0, 1);
   };
   // Any other element: 0 when its top comes in at the bottom of the screen, 1 when its bottom leaves at the top
-  R.passing = el => {
-    const r = el.getBoundingClientRect(), h = window.innerHeight;
+  R.passing = (el, rect, vh) => {
+    const r = rect || el.getBoundingClientRect(), h = vh || window.innerHeight;
     return R.clamp((h - r.top) / (h + r.height), 0, 1);
   };
 
   function frame() {
     asked = false;
     const h = window.innerHeight;
-    scenes.forEach(s => {
+    // First every measurement, then every change: a change made between two measurements would make the browser lay out the page again
+    const due = scenes.map(s => {
       const r = s.el.getBoundingClientRect();
-      if (r.bottom < -h * .5 || r.top > h * 1.5) return;   // far from the screen: it keeps its last look
-      const p = s.how(s.el);
-      if (Math.abs(p - s.last) < .0004) return;
-      s.last = p;
-      s.draw(p);
-    });
+      if (r.bottom < -h * .5 || r.top > h * 1.5) return null;   // far from the screen: it keeps its last look
+      const p = s.how(s.el, r, h);
+      return Math.abs(p - s.last) < .0004 ? null : [s, p];
+    }).filter(Boolean);
+    due.forEach(([s, p]) => { s.last = p; s.draw(p); });
   }
   const ask = () => { if (!asked) { asked = true; requestAnimationFrame(frame); } };
 

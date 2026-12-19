@@ -63,9 +63,35 @@ body {
   color: var(--ink);
   font: 600 19px/1.45 var(--body);
   background: linear-gradient(120deg, #d5e0cb, #f1ebda 45%, #dce6d2);
-  background-attachment: fixed;
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
+}
+/* The fixed background only shows beside the column on wide screens. On phones it is hidden anyway, and a fixed
+   background makes the browser keep the whole page in extra layers, which costs smoothness. */
+@media (min-width: 600px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+/* js/menu.js watches this marker: once it has scrolled off, the page counts as scrolled */
+.scroll-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 35vh;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* Endless decorations (sparkles, twinkles, flashes, bobbing hints) stop while their section is far off the screen,
+   so the phone has fewer moving layers to keep. They start again, unnoticed, before the section comes into view. */
+.asleep *,
+.asleep *::before,
+.asleep *::after,
+html.locked:not(.opening) #page *,
+html.locked:not(.opening) #page *::before,
+html.locked:not(.opening) #page *::after {
+  animation: none !important;   /* also: nothing moves behind the closed cover, where nobody can see it */
 }
 html:lang(mr) body {
   font-size: 16px;
@@ -188,6 +214,34 @@ i {
   width: var(--w);
   height: 100%;
   pointer-events: none;
+}
+/* Petals that drift all the time (js/petals.js): moved by the browser itself, so they stay smooth while scrolling */
+.drift {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.drift.fix {
+  position: fixed;
+  inset: 0 auto 0 50%;
+  z-index: 20;
+}
+.drift b {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 100%;
+}
+.drift i {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.drift span {
+  display: block;
+  opacity: 0.9;
+  background: center / contain no-repeat;
 }
 
 .ganpati {

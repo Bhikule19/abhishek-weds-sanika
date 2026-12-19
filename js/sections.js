@@ -107,11 +107,18 @@
     }));
     // Where the cards are, from the scroll: 0 = first card in the middle, n - 1 = last card
     const place = p => { const u = p * (n - 1), i = Math.min(n - 2, Math.floor(u)); return i + R.smooth(.22, .78, u - i); };
+    let trackW = 0;   // measured on resize, not while drawing
+    const was = {};   // what was last written
+    const measure = () => { trackW = track.clientWidth; };
+    window.addEventListener('resize', measure);
     R.scene(sec, p => {
       const x = place(p), lo = Math.floor(x), hi = Math.min(n - 1, lo + 1), here = Math.round(x);
-      track.style.transform = `translate3d(${(-x * track.clientWidth).toFixed(1)}px, 0, 0)`;
-      stage.style.backgroundColor = `rgb(${mix(TONES[lo], TONES[hi], x - lo)})`;
-      sec.style.setProperty('--night', R.clamp(x - (n - 2), 0, 1).toFixed(3));
+      if (!trackW) measure();
+      track.style.transform = `translate3d(${(-x * trackW).toFixed(1)}px, 0, 0)`;
+      // The colour and the night change many styles below them, so they are only written when they change
+      const tone = `rgb(${mix(TONES[lo], TONES[hi], x - lo)})`, night = R.clamp(x - (n - 2), 0, 1).toFixed(2);
+      if (tone !== was.tone) { stage.style.backgroundColor = tone; was.tone = tone; }
+      if (night !== was.night) { sec.style.setProperty('--night', night); was.night = night; }
       cards.forEach((c, i) => {
         const d = i - x, far = Math.min(1, Math.abs(d));
         c.img.style.transform = `translateX(${(d * 24).toFixed(2)}%) scale(${(1 - far * .1).toFixed(3)})`;
@@ -217,6 +224,7 @@
   function flow() {
     const page = R.$('#page');
     R.$$('#page > section').forEach(s => R.watch(s, on => { if (on) page.dataset.tone = s.dataset.tone; }, '-48% 0px -48% 0px'));
+    R.$$('#page > section').forEach(s => R.watch(s, near => s.classList.toggle('asleep', !near), '50% 0px 50% 0px'));
     R.$$('h2').forEach(n => show(n, .6));
     R.$$('.corner').forEach(n => show(n, .25));
     R.$$('.cal, .place, address, .btn, .closing, .with-love, .families, .count-line').forEach(n => { n.classList.add('rise'); show(n, .2); });
@@ -235,7 +243,7 @@
       glow.style.opacity = R.smooth(.1, .8, p).toFixed(3);
       text.style.transform = `translateY(${(-p * 90).toFixed(1)}px)`;
       text.style.opacity = (1 - R.smooth(.3, .72, p)).toFixed(3);
-      fade.style.height = `${(17 + R.smooth(.5, 1, p) * 55).toFixed(2)}%`;
+      fade.style.transform = `scaleY(${(1 + R.smooth(.5, 1, p) * 55 / 17).toFixed(4)})`;   // 17% tall, up to 72%
     }, R.held);
   }
 

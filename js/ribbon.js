@@ -152,8 +152,9 @@
     }
     // Draws fn twice: first as a soft shadow on the silk, then for real
     function shaded(tx, ty, fn) {
-      const k = .16, w = B.w * 1.7, h = B.w * 2, x = shadePad.getContext('2d');
-      shadePad.width = Math.ceil(w * k); shadePad.height = Math.ceil(h * k);
+      const k = .16, w = B.w * 1.7, h = B.w * 2, x = shadePad.getContext('2d'), pw = Math.ceil(w * k), ph = Math.ceil(h * k);
+      if (shadePad.width !== pw || shadePad.height !== ph) { shadePad.width = pw; shadePad.height = ph; }   // a new size only when it changes: resizing a canvas every frame is slow on phones
+      else { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, pw, ph); }
       x.setTransform(k, 0, 0, k, w / 2 * k, h * .36 * k);
       fn(x);
       x.setTransform(1, 0, 0, 1, 0, 0);
@@ -185,6 +186,8 @@
     return {
       draw(pose) { const q = Object.assign({ p: 0, u: 0, s: 0, t: 0 }, pose); clear(); if (q.s >= 1) return; if (q.s > 0) drawApart(q); else drawTied(q); },
       knot: pose => ({ x: G.cx, y: line(Object.assign({ p: 0, u: 0, t: 0 }, pose))(G.cx) }),
+      // Where the hanging pearls end while the bow is tied, in the canvas's pixels from its top
+      dropEnd: () => line({ p: 0, u: 0, t: 0 })(G.cx) + G.bh * .2 + (o.drop ? G.drop : 0),
       resize: measure,
       nudge(v) { sway.v += v; },
       swing(dt) { sway.v += (-sway.a * 42 - sway.v * 2.4) * dt; sway.a = R.clamp(sway.a + sway.v * dt, -.6, .6); }

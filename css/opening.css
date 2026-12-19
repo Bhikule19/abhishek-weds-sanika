@@ -10,6 +10,17 @@
 #cover.waiting {
   background: #f3e7cb;
 }
+/* While the cover's pictures load (a slow phone network can take some seconds), the names already show on the plain
+   cream, and the silk, the bow and the pearls fade in over it when they are ready */
+#cover.waiting .cover-text {
+  opacity: 1;
+}
+#cover canvas {
+  transition: opacity 0.6s ease;
+}
+#cover.waiting canvas {
+  opacity: 0;
+}
 #cover:active {
   cursor: grabbing;
 }
@@ -91,8 +102,9 @@ html:lang(mr) .cover-date {
   left: 22%;
   right: 22%;
   top: 42%;
-  bottom: 64px;
+  bottom: 0;
   width: 56%;
+  padding: 0 0 env(safe-area-inset-bottom, 0px);   /* read by js/opening.js: the hint stays above an iPhone's home bar */
   opacity: 0;
   transition: opacity 0.6s ease 0.5s;
   touch-action: none;
@@ -122,6 +134,11 @@ html:lang(mr) .cover-date {
   color: var(--deep);
   background: rgba(253, 246, 228, 0.86);
 }
+.pull-hint.tight {
+  flex-direction: row;
+  gap: 8px;
+  padding: 6px 16px;
+}
 html:lang(mr) .pull-hint {
   font: 700 15.5px/1.4 var(--body);
 }
@@ -135,10 +152,12 @@ html:lang(mr) .pull-hint {
   stroke-linejoin: round;
   animation: bob 1.5s ease-in-out infinite;
 }
+/* Top left, like the language button on the right: the bottom is kept for the pull hint under the pearls */
 #skip {
   position: absolute;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  top: max(12px, env(safe-area-inset-top));
+  padding: 6px 15px;
   font-size: 16px;
   opacity: 0;
   transition: opacity 0.6s ease 0.8s;
@@ -207,6 +226,7 @@ html:lang(mr) .pull-hint {
   right: 0;
   bottom: 0;
   height: 17%;
+  transform-origin: 50% 100%;
   background: linear-gradient(
     to top,
     var(--cream) 12%,

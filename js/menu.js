@@ -26,8 +26,12 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     R.$('#lang').addEventListener('click', () => R.setLang(R.lang === 'en' ? 'mr' : 'en'));
-    const mark = () => root.classList.toggle('scrolled', window.scrollY > window.innerHeight * .35);
-    window.addEventListener('scroll', mark, { passive: true });
+    // The page counts as scrolled once a third of a screen has gone by. A marker at the top is watched for that,
+    // so nothing is measured while the page scrolls (a measurement there makes the browser lay the page out again).
+    const pin = R.el('i', 'scroll-pin');
+    pin.setAttribute('aria-hidden', 'true');
+    document.body.prepend(pin);
+    R.watch(pin, on => root.classList.toggle('scrolled', !on));
 
     R.onWords(w => {
       R.$('#menuTitle').textContent = w.menu.title;

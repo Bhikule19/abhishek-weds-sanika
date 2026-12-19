@@ -1,6 +1,7 @@
 /* The opening, from the closed silk cover to the first view, and back again for a replay */
 (function (R) {
   'use strict';
+  const HINT_GAP = 12, HINT_EDGE = 8;   // pixels between the hanging pearls and the pull hint, and under the hint
   const root = document.documentElement, OPEN_AT = .5, TAP = 9;
   const PICS = { silk: 'img/silk.webp', bow: 'img/bow.webp', drop: 'img/drop.webp', satin: 'img/satin.webp', border: 'img/border.webp' };
   const cover = R.$('#cover'), page = R.$('#page'), ribbonCanvas = R.$('#ribbon'), curtainCanvas = R.$('#curtain');
@@ -83,10 +84,25 @@
     pull = target = 0;
     ribbon.resize(); curtain.resize();
     curtain.draw(0, 0, 0);
+    placeHint();
     ready();
+  }
+  // The "Pull the pearls" hint sits just under the hanging pearls (never on them), and always on the screen.
+  // On a short screen it becomes one line (the arrow beside the words) so that it still fits under them.
+  function placeHint() {
+    if (!ribbon) return;
+    const hint = R.$('.pull-hint'), box = R.$('#pull');
+    const room = cover.clientHeight - HINT_EDGE - (parseFloat(getComputedStyle(box).paddingBottom) || 0);
+    const under = ribbonCanvas.offsetTop + ribbon.dropEnd() + HINT_GAP;
+    hint.classList.remove('tight');
+    if (under + hint.offsetHeight > room) hint.classList.add('tight');
+    const top = Math.min(under, room - hint.offsetHeight);
+    hint.style.top = `${Math.round(top - box.offsetTop)}px`;
+    hint.style.bottom = 'auto';
   }
   function ready() {
     state = 'closed';
+    R.music.warm();
     cover.classList.remove('waiting');
     root.classList.add('ready');
     if (R.calm) { ribbon.draw({}); return; }
@@ -124,7 +140,7 @@
     let timer = 0;
     window.addEventListener('resize', () => {
       clearTimeout(timer);
-      timer = setTimeout(() => { if (state === 'closed') { ribbon.resize(); curtain.resize(); curtain.draw(0, 0, 0); ribbon.draw({ p: pull }); } }, 120);
+      timer = setTimeout(() => { if (state === 'closed') { ribbon.resize(); curtain.resize(); curtain.draw(0, 0, 0); ribbon.draw({ p: pull }); placeHint(); } }, 120);
     });
   }
 
@@ -150,6 +166,8 @@
     }
     ribbon = R.Ribbon(ribbonCanvas, pics);
     curtain = R.Curtain(curtainCanvas, pics);
+    placeHint();
+    R.onWords(() => requestAnimationFrame(placeHint));   // the Marathi hint is a little shorter
     R.tieAgain(pics);
     curtain.draw(0, 0, 0);
     idle = R.loop((dt, t) => {

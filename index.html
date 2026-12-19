@@ -2,27 +2,35 @@
 <html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
-<title>Abhishek &amp; Sanika</title>
+<!-- Link previews (WhatsApp and others) come first, so every app finds them. The picture is made by art-src/share-card.mjs; the addresses must be the live site's. -->
+<meta property="og:title" content="Abhishek &amp; Sanika's Wedding">
+<meta property="og:description" content="You are invited! Saturday, 2 January 2027 · Wedding Land, Turbhe, Navi Mumbai">
+<meta property="og:image" content="https://bhikule19.github.io/abhishek-weds-sanika/img/share.jpg">
+<meta property="og:image:secure_url" content="https://bhikule19.github.io/abhishek-weds-sanika/img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abhishek and Sanika walking hand in hand towards a lit gate at sunset, with their names and the wedding date">
+<meta property="og:url" content="https://bhikule19.github.io/abhishek-weds-sanika/">
+<meta property="og:site_name" content="Abhishek &amp; Sanika's Wedding">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="The wedding invitation of Abhishek and Sanika: Saturday, 2 January 2027, Wedding Land, Turbhe, Navi Mumbai.">
+<title>Abhishek &amp; Sanika's Wedding</title>
 <meta name="claude:search" content="The wedding invitation of Abhishek and Sanika, Saturday 2 January 2027 at Wedding Land, Turbhe, Navi Mumbai. Guests pull a string of pearls to untie a green satin bow and lift a silk curtain, then pull a silk cord to unroll a scroll under falling rose petals, and read the invitation, the date, the celebrations, what to wear and how to reach the venue. An animated wedding e-invite website in ivory, emerald green and gold, in English and Marathi.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F3E9D0">
 <meta name="robots" content="noindex">
-<!-- Link previews (WhatsApp and others). The picture is made by art-src/share-card.mjs; its address must be the live site's. -->
-<meta name="description" content="The wedding invitation of Abhishek and Sanika: Saturday, 2 January 2027, Wedding Land, Turbhe, Navi Mumbai.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Abhishek &amp; Sanika: Wedding Invitation">
-<meta property="og:description" content="Saturday, 2 January 2027 · Wedding Land, Turbhe, Navi Mumbai">
-<meta property="og:url" content="https://bhikule19.github.io/abhishek-weds-sanika/">
-<meta property="og:image" content="https://bhikule19.github.io/abhishek-weds-sanika/img/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Abhishek and Sanika walking hand in hand towards a lit gate at sunset, with their names and the wedding date">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/monogram.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Devanagari:wght@500;700&family=Rozha+One&display=swap">
+<!-- The cover's pictures come first (js/opening.js waits for exactly these), the photos behind the cover after them -->
 <link rel="preload" as="image" href="img/silk.webp">
+<link rel="preload" as="image" href="img/bow.webp">
+<link rel="preload" as="image" href="img/border.webp">
+<link rel="preload" as="image" href="img/drop.webp">
+<link rel="preload" as="image" href="img/satin.webp">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/opening.css">
 <link rel="stylesheet" href="css/sections.css">
@@ -54,10 +62,10 @@
   <section id="top" class="hero hold" data-tone="ivory"><div class="stage">
     <div class="cam">
     <div class="hero-scene">
-    <img class="hero-photo" src="img/hero.webp" alt="The bride in a green nauvari and the groom in an ivory sherwani, seen from behind, hand in hand, walking towards a garden gate at sunset">
+    <img class="hero-photo" src="img/hero.webp" alt="The bride in a green nauvari and the groom in an ivory sherwani, seen from behind, hand in hand, walking towards a garden gate at sunset" fetchpriority="low" decoding="async">
     <div class="lights" aria-hidden="true"></div>
     <canvas id="behind" aria-hidden="true"></canvas>
-    <img class="hero-couple" src="img/couple.webp" alt="">
+    <img class="hero-couple" src="img/couple.webp" alt="" fetchpriority="low" decoding="async">
     <i class="gate-glow" aria-hidden="true"></i>
     </div>
     </div>
@@ -85,8 +93,8 @@
         <p class="of" data-t="brideOf"></p>
         <p class="parents" data-t="brideParents"></p>
       </article></div>
-      <img class="roll-top" src="img/scroll-roller.webp" alt="">
-      <img class="roll-low" src="img/scroll-closed.webp" alt="">
+      <img class="roll-top" src="img/scroll-roller.webp" alt="" fetchpriority="low" decoding="async">
+      <img class="roll-low" src="img/scroll-closed.webp" alt="" fetchpriority="low" decoding="async">
       <canvas class="rope" aria-hidden="true"></canvas>
       <button class="tassel" type="button" data-label="pullLabel"></button>
       <p class="cord-hint" data-t="pullThread" aria-hidden="true"></p>
