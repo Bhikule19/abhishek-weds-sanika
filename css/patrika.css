@@ -1,0 +1,115 @@
+/* The invitation scroll. js/patrika.js sets --shift, --drop, --thin, --hide and --hint-y.
+   Sizes follow the pictures: scroll-closed.webp is 1000 × 152, scroll-roller.webp 1000 × 87,
+   and the paper (with its rolled borders) fills 79% of the roll's width. */
+.patrika {
+  --rw: calc(var(--w) * 0.98);
+  --rh: calc(var(--rw) * 0.152);
+  --th: calc(var(--rw) * 0.087);
+  position: relative;
+  left: 50%;
+  width: var(--rw);
+  margin-left: calc(var(--rw) / -2);
+  padding: calc(var(--rh) / 2) 0 calc(var(--rh) * 0.45);
+  transform: translateY(var(--shift, 0px));
+}
+.sheet {
+  position: relative;
+  width: calc(var(--rw) * 0.79);
+  margin: 0 auto;
+  background: url(../img/scroll-paper.webp) center / 100% 100% no-repeat;
+  clip-path: inset(0 -40px var(--hide, 100%) -40px);
+  filter: drop-shadow(0 10px 16px rgba(40, 50, 20, 0.22));
+}
+.patrika .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--rw) * 0.79 * 1.72);
+  padding: calc(var(--rw) * 0.1) calc(var(--rw) * 0.085) calc(var(--rw) * 0.13);
+  text-align: center;
+}
+.patrika .card h3 {
+  font-size: min(calc(var(--w) * 0.066), 27px);
+}
+html:lang(mr) .patrika .card h3 {
+  font-size: calc(var(--w) * 0.068);
+}
+.roll-top,
+.roll-low {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.roll-top {
+  top: calc(var(--rh) / 2 - var(--th) / 2);
+  height: var(--th);
+  filter: drop-shadow(0 4px 5px rgba(40, 30, 0, 0.28));
+}
+.roll-low {
+  top: 0;
+  height: var(--rh);
+  transform: translateY(var(--drop, 0px)) scaleY(var(--thin, 1));
+  filter: drop-shadow(0 -3px 7px rgba(60, 40, 0, 0.2))
+    drop-shadow(0 9px 10px rgba(40, 30, 0, 0.32));
+}
+.rope {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% + var(--vh) * 0.3);
+  pointer-events: none;
+}
+/* The tassel's button: invisible, over the tassel the canvas draws. It moves with it. */
+.tassel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max(56px, calc(var(--rw) * 0.16));
+  height: calc(var(--rw) * 0.34);
+  padding: 0;
+  border: 0;
+  border-radius: 40px;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tassel:active {
+  cursor: grabbing;
+}
+.tassel:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.cord-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hint-y, 60%);
+  font: 600 clamp(15px, calc(var(--w) * 0.042), 18px) / 1.3 var(--body);
+  color: var(--gold-ink);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  animation: hint-bob 2.6s ease-in-out infinite;
+}
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+#invite.cord-pulled .cord-hint,
+#invite.scroll-open .cord-hint {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cord-hint {
+    animation: none;
+  }
+}

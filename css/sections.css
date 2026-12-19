@@ -1,0 +1,84 @@
+/* Shared look of the sections */
+#page > section:not(.hero) { position: relative; padding: calc(var(--w) * .17) calc(var(--w) * .07); text-align: center; }
+#page > section:not(.hero)::before { content: ''; position: absolute; inset: 0; background: var(--butis); opacity: .07; pointer-events: none; }
+#page > section:not(.hero) > * { position: relative; }
+
+/* Headings: a small line, a big word, and a gold line that grows from the middle */
+h2 { margin-bottom: calc(var(--w) * .085); padding-bottom: calc(var(--w) * .05); font-weight: 500; }
+h2 .a, h2 .b { display: block; overflow: hidden; }
+h2 .a { font: 600 calc(var(--w) * .058)/1.3 var(--body); color: var(--soft); }
+h2 .b { font: 500 calc(var(--w) * .1)/1.2 var(--head); color: var(--green); white-space: nowrap; }
+h2 .up { display: block; transform: translateY(112%); transition: transform 1.5s var(--glide); }
+h2 .b .up { transition-delay: .12s; }
+h2::after { content: ''; position: absolute; left: 50%; bottom: 0; width: calc(var(--w) * .42); height: 9px; margin-left: calc(var(--w) * -.21); background: radial-gradient(circle, #B98A2E 0 3px, transparent 3.6px) center / 9px 9px no-repeat, linear-gradient(90deg, transparent, #B98A2E 30%, #B98A2E calc(50% - 10px), transparent calc(50% - 10px) calc(50% + 10px), #B98A2E calc(50% + 10px), #B98A2E 70%, transparent) center / 100% 1px no-repeat; transform: scaleX(0); transition: transform 1.8s var(--glide) .35s; }
+h2.in .up { transform: none; }
+h2.in::after { transform: none; }
+html:lang(mr) h2 .a, html:lang(mr) h2 .b { display: inline-block; padding: 0 .06em .12em; font: 400 calc(var(--w) * .09)/1.4 var(--head); vertical-align: bottom; }
+html:lang(mr) h2 .a { color: var(--ink); }
+
+/* Everything else glides up softly; groups come in one after the other */
+.rise { opacity: 0; transform: translateY(34px); transition: opacity 1.2s ease, transform 1.6s var(--glide); }
+.rise.in { opacity: 1; transform: none; }
+.btn.rise.in:active { transform: scale(.96); }
+.stagger > *, .stagger li { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease calc(var(--n, 0) * .13s), transform 1.5s var(--glide) calc(var(--n, 0) * .13s); }
+.stagger > ul { opacity: 1; transform: none; }
+.in.stagger > *, .in.stagger li, .in .stagger > *, .in .stagger li { opacity: 1; transform: none; }
+
+/* Photos that melt into the page: the fade is in the picture, the wipe is a soft mask that moves up once */
+.melt { position: relative; margin: calc(var(--w) * -.07) calc(var(--w) * -.07) calc(var(--w) * -.02); }
+.melt-in { position: relative; -webkit-mask: linear-gradient(to top, #000 42%, transparent 62%) 0 0 / 100% 270% no-repeat; mask: linear-gradient(to top, #000 42%, transparent 62%) 0 0 / 100% 270% no-repeat; transition: -webkit-mask-position 2.4s cubic-bezier(.3, .3, .2, 1), mask-position 2.4s cubic-bezier(.3, .3, .2, 1); }
+.melt img { width: 100%; aspect-ratio: 1; transform: scale(1.16) translateY(4%); transform-origin: 50% 60%; transition: transform 3s var(--glide); }
+.melt.in .melt-in { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+.melt.in img { transform: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .melt-in { animation: drift linear both; animation-timeline: view(); }
+    @keyframes drift { from { translate: 0 -14px; } to { translate: 0 14px; } }
+  }
+}
+
+/* Flower corners */
+#page > section > .corner { position: absolute; top: calc(var(--w) * -.03); width: calc(var(--w) * .47); opacity: 0; transition: opacity 1.4s ease, transform 2.2s var(--glide); pointer-events: none; }
+.corner.tl { left: 0; transform-origin: 0 0; transform: translate(-40px, -20px) rotate(-12deg); }
+#page > section > .corner.tr { right: 0; transform: scaleX(-1) translate(-40px, -20px) rotate(-12deg); transform-origin: 50% 0; }
+#page > section > .corner.in { opacity: 1; transform: none; }
+#page > section > .corner.tr.in { transform: scaleX(-1); }
+#invite h2, #date h2 { padding-top: calc(var(--w) * .34); }
+
+/* The card's words; they sit on the scroll's paper (css/patrika.css) */
+.card-lotus { display: block; width: calc(var(--w) * .125); aspect-ratio: 360 / 460; margin: 0 auto 10px; background: var(--gilt); -webkit-mask: url(../img/ganpati.webp) center / contain no-repeat; mask: url(../img/ganpati.webp) center / contain no-repeat; }
+.card-line { padding: 0 8%; font: 600 clamp(15px, calc(var(--w) * .041), 18px)/1.35 var(--body); text-wrap: balance; }
+html:lang(mr) .card-line { padding: 0; font: 500 calc(var(--w) * .036)/1.75 var(--body); }
+.card h3 { margin: 14px 0 4px; font: 500 calc(var(--w) * .076)/1.2 var(--name); color: var(--green); white-space: nowrap; }
+html:lang(mr) .card h3 { font-weight: 400; line-height: 1.4; }
+.of { font: 600 clamp(14.5px, calc(var(--w) * .039), 17px)/1.3 var(--body); color: var(--soft); }
+.parents { font: 700 clamp(15.5px, calc(var(--w) * .042), 18.5px)/1.35 var(--body); }
+html:lang(mr) .parents { font-size: calc(var(--w) * .035); line-height: 1.75; }
+.amp { margin: 12px 0 -4px; font: 500 25px/1.1 var(--head); color: var(--gold-ink); }
+.amp::before, .amp::after { content: ''; display: inline-block; width: 46px; height: 1px; margin: 0 12px; vertical-align: middle; background: currentColor; opacity: .7; }
+html:lang(mr) .amp { font-size: 26px; }
+
+/* The month */
+.cal { width: calc(var(--w) * .8); margin: calc(var(--w) * .2) auto calc(var(--w) * .08); padding: calc(var(--w) * .16) calc(var(--w) * .055) calc(var(--w) * .075); background: linear-gradient(170deg, #FFFEFA, #FAF3E1); border-radius: calc(var(--w) * .4) calc(var(--w) * .4) 14px 14px; box-shadow: 0 0 0 1.5px #C79A43, 0 0 0 7px var(--cream), 0 0 0 8px rgba(199, 154, 67, .6), 0 20px 34px rgba(40, 50, 20, .2); }
+.cal.rise { transform: translateY(60px) scale(.95); transition: opacity 1.2s ease, transform 1.9s var(--glide); }
+.cal.rise.in { transform: none; }
+.disc { position: absolute; left: 50%; top: calc(var(--w) * -.105); width: calc(var(--w) * .235); height: calc(var(--w) * .235); margin-left: calc(var(--w) * -.1175); border-radius: 50%; background: radial-gradient(circle at 35% 28%, #24856A, #0F4434 75%); box-shadow: 0 0 0 2px #D9AE55, 0 0 0 6px var(--deep), 0 0 0 7.5px #D9AE55, 0 8px 16px rgba(0, 30, 20, .35); transform: perspective(500px) rotateY(180deg); transition: transform 2.2s var(--glide) .2s; }
+.disc i { position: absolute; inset: 9%; background: linear-gradient(120deg, #F4DC9C, #D8A94A 50%, #F6E4B0); -webkit-mask: url(../img/monogram.webp) center / contain no-repeat; mask: url(../img/monogram.webp) center / contain no-repeat; }
+.in .disc { transform: perspective(500px) rotateY(0); }
+.cal-month { font: 500 calc(var(--w) * .07)/1.3 var(--head); color: var(--green); }
+.cal-month span { color: var(--gold-ink); }
+html:lang(mr) .cal-month { font: 400 calc(var(--w) * .088)/1.2 var(--head); }
+html:lang(mr) .cal-month span { font: 700 .8em/1 var(--mr-body); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); margin: 10px 0 12px; font: 600 clamp(17px, calc(var(--w) * .05), 22px)/1 var(--body); }
+html:lang(mr) .cal-grid { font-size: calc(var(--w) * .038); }
+.cal-grid span { display: grid; place-items: center; height: calc(var(--w) * .092); position: relative; }
+.cal-grid .wd { font-weight: 700; color: var(--gold-ink); border-bottom: 1px solid rgba(199, 154, 67, .5); margin-bottom: 4px; }
+.cal-grid b { position: relative; font-weight: inherit; opacity: 0; transform: translateY(10px); transition: opacity .8s ease calc(.45s + var(--n, 0) * .028s), transform 1.1s var(--glide) calc(.45s + var(--n, 0) * .028s); }
+.in .cal-grid b { opacity: 1; transform: none; }
+.the-day svg { position: absolute; left: 50%; top: 50%; width: calc(var(--w) * .125); margin: calc(var(--w) * -.053) 0 0 calc(var(--w) * -.0625); overflow: visible; fill: var(--green); stroke: #D9AE55; stroke-width: 2; opacity: 0; transform: translate(-60vw, 34vw) rotate(-50deg) scale(.4); transition: transform 2s cubic-bezier(.22, .8, .2, 1) 1.4s, opacity .5s ease 1.4s; }
+.in .the-day svg { opacity: 1; transform: none; animation: beat 1.8s ease-in-out 3.6s infinite; }
+@keyframes beat { 0%, 40%, 100% { transform: none; } 20% { transform: scale(1.1); } }
+.the-day b { font-weight: 700; color: #FFF8E4; }
+.cal-line { font: 700 clamp(20px, calc(var(--w) * .058), 25px)/1.3 var(--body); padding-top: 12px; border-top: 1px solid rgba(199, 154, 67, .5); }
+.cal-time { font: 500 calc(var(--w) * .054)/1.4 var(--head); color: var(--gold-ink); }
+html:lang(mr) .cal-line, html:lang(mr) .cal-time { font: 700 calc(var(--w) * .044)/1.7 var(--body); }
