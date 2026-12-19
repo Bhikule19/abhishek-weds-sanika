@@ -105,8 +105,9 @@ html:lang(en) h2 .b {
 }
 
 /* 4. The celebrations: cards side by side; the scroll moves them. --night goes from 0 to 1 on the last card. */
+/* One screen, plus 1.4 screens of scrolling for each card after the first (js/sections.js sets --cards) */
 #page > #events.hold {
-  height: calc(var(--vh) * 4.1);
+  height: calc(var(--vh) * (1 + 1.4 * (var(--cards, 3) - 1)));
 }
 #page > #events.hold > .stage {
   display: flex;
