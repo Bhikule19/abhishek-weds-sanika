@@ -51,8 +51,6 @@ window.INVITE = {
     eventsTitle: ['मंगल सोहळा', 'The Celebrations'],
     // Each event is one card. Scrolling down slides the cards sideways. "kicker" is the small Marathi name above.
     events: [   // in the order of the day; js/sections.js has one picture for each (SHOTS), in the same order
-      { kicker: 'वरात', name: 'Varaat', time: '3 PM', note: 'The groom arrives with music and dancing.' },
-      { kicker: 'सीमांत पूजन', name: 'Simant Pujan', time: '3:30 PM', note: "The bride's family welcomes the groom." },
       { kicker: 'विवाह मुहूर्त', name: 'Vivah Muhurta', time: '5:56 PM', note: 'The moment we have been waiting for.' },
       { kicker: 'स्नेहभोजन', name: 'Dinner', time: '7 PM onwards', note: '' },
       { kicker: 'रिसेप्शन', name: 'Reception', time: '8 PM onwards', note: 'Come, bless us and celebrate with us.' }
@@ -128,8 +126,6 @@ window.INVITE = {
 
     eventsTitle: ['मंगल', 'सोहळा'],
     events: [
-      { kicker: '', name: 'वरात', time: 'दुपारी ३ वा.', note: 'नवरदेवाचे वाजत-गाजत आगमन.' },
-      { kicker: '', name: 'सीमांत पूजन', time: 'दुपारी ३ वा. ३० मि.', note: 'वधूपक्षाकडून नवरदेवाचे स्वागत.' },
       { kicker: '', name: 'विवाह मुहूर्त', time: 'सायं. ५ वा. ५६ मि.', note: 'ज्या क्षणाची आम्ही वाट पाहत आहोत.' },
       { kicker: '', name: 'स्नेहभोजन', time: 'सायं. ७ नंतर', note: '' },
       { kicker: '', name: 'रिसेप्शन', time: 'रात्री ८ नंतर', note: 'या, आशीर्वाद द्या आणि आनंदात सहभागी व्हा.' }

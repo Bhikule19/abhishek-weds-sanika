@@ -72,14 +72,12 @@
      as the page scrolls down. Each card rests a while in the middle. A swipe or a dot goes to the next card. */
   // One picture for each event in settings.js, in the same order (gold: where the glints shine, x %, y %, size)
   const SHOTS = [
-    { src: 'img/varat.webp', alt: 'The groom from behind on a white horse dressed in green and gold, with family in green sarees, dhol players and rose petals, heading to the lit venue gate', gold: [[40, 29, 20], [68, 40, 18], [52, 70, 16]] },
-    { src: 'img/simant-pujan.webp', alt: 'The bride\'s mother pouring water from a brass kalash over the groom\'s feet in a brass plate, beside an aarti plate with a lit diya, kumkum and marigolds', gold: [[50, 50, 20], [27, 72, 16], [26, 32, 14], [82, 60, 16]] },
     { src: 'img/vivah.webp', alt: 'A green silk saree and an ivory shawl tied together in a wedding knot, with rose petals and rice', gold: [[47, 33, 24], [16, 62, 22], [60, 48, 18], [80, 30, 22]] },
     { src: 'img/bhojan.webp', alt: 'Ivory canopied food stalls and round tables on a lawn under string lights', gold: [[30, 30, 18], [70, 26, 20]] },
     { night: true, src: 'img/reception-night.webp', alt: 'Abhishek and Sanika from behind, walking under strings of warm fairy lights, she in a red silk saree with jasmine in her hair, he in a dark sherwani', gold: [[22, 22, 22], [80, 18, 26], [86, 58, 18], [14, 52, 20]] }
   ];
-  // Page colour behind each card, one for each: warm ivory in the afternoon, deepening to soft peach, then the green of the evening
-  const TONES = [[255, 250, 238], [254, 246, 231], [252, 241, 225], [251, 236, 219], [14, 64, 49]];
+  // Page colour behind each card, one for each: warm ivory for the wedding, soft peach for dinner, then the green of the evening
+  const TONES = [[255, 250, 238], [251, 236, 219], [14, 64, 49]];
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   function flashes(box) {   // camera flashes going off around the couple
     [[12, 22], [86, 16], [20, 58], [90, 52], [8, 84], [78, 82], [50, 6]].forEach(([x, y], i) => {
