@@ -58,11 +58,10 @@ window.INVITE = {
       { kicker: 'रिसेप्शन', name: 'Reception', time: '8 PM onwards', note: 'Come, bless us and celebrate with us.' }
     ],
 
-    /* SUGGESTION, waiting for Abhishek's approval */
-    wearTitle: ['पेहराव', 'What to Wear'],
+    wearTitle: ['पेहराव', 'What to Wear'],   // words chosen by Abhishek; a second item shows as a softer line under the first
     wear: [
       { name: 'Vidhi', style: 'Theme', items: ['Traditional Maharashtrian clothes'] },
-      { name: 'Reception', style: 'Theme', items: ['Shimmer and shine'] }
+      { name: 'Reception', style: 'Theme', items: ['Glitter and Glam', 'Sequins, sparkle and your brightest smile'] }
     ],
 
     venueTitle: ['विवाहस्थळ', 'Wedding Land'],
@@ -139,7 +138,7 @@ window.INVITE = {
     wearTitle: ['पेहराव', 'कसा असावा'],
     wear: [
       { name: 'विधी', style: 'पारंपरिक', items: ['महाराष्ट्रीय पोशाख'] },
-      { name: 'रिसेप्शन', style: 'देखणा', items: ['चमचमता पोशाख'] }
+      { name: 'रिसेप्शन', style: 'देखणा', items: ['झगमगाट', 'चमचमता पोशाख आणि हसरा चेहरा'] }
     ],
 
     venueTitle: ['विवाह', 'स्थळ'],

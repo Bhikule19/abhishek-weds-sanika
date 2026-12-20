@@ -23,9 +23,11 @@ html:lang(mr) .event .note { font: 500 calc(var(--w) * .041)/1.75 var(--body); }
 .wear-col h3 { font: 500 calc(var(--w) * .057)/1.3 var(--name); color: var(--green); }
 .wear-col .style { margin-bottom: 10px; font: 600 clamp(17px, calc(var(--w) * .046), 20px)/1.3 var(--body); color: var(--gold-ink); }
 .wear-col li { font: 600 clamp(19px, calc(var(--w) * .052), 22.5px)/1.3 var(--body); }
+.wear-col li + li { margin-top: 6px; padding: 0 6px; text-wrap: balance; font: italic 500 clamp(16px, calc(var(--w) * .044), 19px)/1.3 var(--body); color: var(--soft); }
 html:lang(mr) .wear-col h3 { font-weight: 400; font-size: calc(var(--w) * .07); line-height: 1.45; }
 html:lang(mr) .wear-col .style { font: 700 calc(var(--w) * .038)/1.6 var(--body); }
 html:lang(mr) .wear-col li { font: 500 calc(var(--w) * .04)/1.95 var(--body); }
+html:lang(mr) .wear-col li + li { margin-top: 2px; font: 400 calc(var(--w) * .036)/1.7 var(--body); color: var(--soft); }
 
 /* Venue */
 #venue h2 .b { font-size: calc(var(--w) * .092); }
