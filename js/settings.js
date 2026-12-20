@@ -23,7 +23,7 @@ window.INVITE = {
   // Photos are cut a little wider than tall (640 x 518 pixels). With six, the strips take turns.
   booth: [   // top, middle, bottom of the strip
     { src: 'img/booth-laugh.webp', alt: 'Abhishek and Sanika laughing together in front of a wall of pastel flowers, he leaning into her shoulder' },
-    { src: 'img/booth-arch.webp', alt: 'Abhishek and Sanika cheek to cheek and smiling under a lit arch, she in a pink silk saree, her henna hand on his shoulder' },
+    { src: 'img/booth-bw.webp', alt: 'A black-and-white photo of Abhishek and Sanika forehead to forehead, eyes closed and smiling' },
     { src: 'img/booth-forehead.webp', alt: 'Abhishek and Sanika forehead to forehead and smiling, in ivory and blush, among flowers and candles' }
   ],
 
@@ -51,7 +51,7 @@ window.INVITE = {
     eventsTitle: ['मंगल सोहळा', 'The Celebrations'],
     // Each event is one card. Scrolling down slides the cards sideways. "kicker" is the small Marathi name above.
     events: [   // in the order of the day; js/sections.js has one picture for each (SHOTS), in the same order
-      { kicker: 'वरात', name: 'Varat', time: '3 PM', note: 'The groom arrives with music and dancing.' },
+      { kicker: 'वरात', name: 'Varaat', time: '3 PM', note: 'The groom arrives with music and dancing.' },
       { kicker: 'सीमांत पूजन', name: 'Simant Pujan', time: '3:30 PM', note: "The bride's family welcomes the groom." },
       { kicker: 'विवाह मुहूर्त', name: 'Vivah Muhurta', time: '5:56 PM', note: 'The moment we have been waiting for.' },
       { kicker: 'स्नेहभोजन', name: 'Dinner', time: '7 PM onwards', note: '' },
