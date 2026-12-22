@@ -16,7 +16,7 @@ window.INVITE = {
   songVolume: 0.75,
   // Send your wishes and Share your photos: the web app link of the Google script (backend/SETUP.md explains it),
   // like 'https://script.google.com/macros/s/AKfy.../exec'. While it is empty, both sections stay hidden.
-  formUrl: '',
+  formUrl: 'https://script.google.com/macros/s/AKfycbwGBxd3KfcNa4WKRhzT_Ko6Lc2Wu7v2c9s4gB8zyBlFlL95Qmhe37YqrsmL4Kz6KS5P/exec',
   // true shows both sections as a preview: they can be filled in, but nothing is sent. Keep it false on the real site.
   formPreview: false,
   // Photo booth: each tap on the booth prints a strip of three of these photos, top to bottom, in this order.
